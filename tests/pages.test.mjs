@@ -17,6 +17,7 @@ test('Pages uses repository-relative paths for scripts, styles and all six illus
   }
 });
 test('Pages contains only the static UI, without credentials, server code or live AI calls', () => {
+  assert.ok(page.replaceAll('&#39;', "'").includes("connect-src 'none'"));
   for (const file of files) {
     if (!file.includes('.')) continue;
     assert.match(file, /^(index\.html|assets\/[\w-]+\.(css|js)|src\/assets\/images\/[\w-]+\.jpg)$/);

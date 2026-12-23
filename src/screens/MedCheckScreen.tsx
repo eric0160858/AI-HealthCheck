@@ -229,8 +229,8 @@ export function MedCheckScreen({ history, onSaveHistory }: MedCheckScreenProps) 
 
             <button
               type="button"
-              disabled={loading}
-              disabled={import.meta.env.BASE_URL !== '/'} onClick={() => cameraInputRef.current?.click()}
+              disabled={loading || import.meta.env.BASE_URL !== '/'}
+              onClick={() => cameraInputRef.current?.click()}
               className="inline-flex items-center justify-center gap-2 w-full min-h-[56px] px-5 py-3 rounded-[14px] bg-light-primary text-light-on-primary text-[16px] sm:text-[17px] font-semibold hover:bg-light-primary-container active:scale-[0.98] disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-[transform,background-color] duration-150 cursor-pointer"
             >
               {loading ? (
@@ -330,7 +330,7 @@ export function MedCheckScreen({ history, onSaveHistory }: MedCheckScreenProps) 
         <section ref={resultSectionRef} className="lg:col-span-7 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <h2 className="text-[22px] leading-[30px] font-bold text-light-on-surface">
-              {med.id.startsWith('med-') ? 'AI 回覆・請詢問藥師' : '用藥範例・非個人處方'}
+              {med.id?.startsWith('med-') ? 'AI 回覆・請詢問藥師' : '用藥範例・非個人處方'}
             </h2>
             <button
               type="button"
