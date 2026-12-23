@@ -315,8 +315,8 @@ export function ProDatabaseScreen({ onCreateShareCard }: ProDatabaseScreenProps)
                           body: item.politeScript,
                           badgeText:
                             item.verdict === 'true'
-                              ? '衛福部實證正確資訊'
-                              : '康健查核實證提醒',
+                              ? '研究展示・未經審核'
+                              : '研究展示・請核對來源',
                           dateText: formatTodayDot(),
                         })
                       }

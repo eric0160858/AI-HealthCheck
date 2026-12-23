@@ -208,7 +208,7 @@ export function HomeHubScreen({ onNavigate, onCreateShareCard }: HomeHubScreenPr
                 onCreateShareCard({
                   title: currentMyth.cardTitle,
                   body: currentMyth.politeScript,
-                  badgeText: '衛福部實證正確資訊',
+                  badgeText: '研究展示・未經審核',
                   dateText: formatTodayDot(),
                 })
               }

@@ -107,6 +107,7 @@ export function MedCheckScreen({ history, onSaveHistory }: MedCheckScreenProps) 
 
       const nextMed: MedicationResult = {
         ...data,
+        imageUrl: undefined,
         id: `med-${Date.now()}`,
         checkedAt: new Date().toLocaleTimeString('zh-TW', {
           hour: '2-digit',
@@ -329,7 +330,7 @@ export function MedCheckScreen({ history, onSaveHistory }: MedCheckScreenProps) 
         <section ref={resultSectionRef} className="lg:col-span-7 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <h2 className="text-[22px] leading-[30px] font-bold text-light-on-surface">
-              用藥安全說明
+              {med.id.startsWith('med-') ? 'AI 回覆・請詢問藥師' : '用藥範例・非個人處方'}
             </h2>
             <button
               type="button"

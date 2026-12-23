@@ -108,7 +108,7 @@ export async function renderShareCardPng(draft: ShareCardDraft): Promise<Blob> {
   }
 
   // Verified badge on top-left of illustration
-  const badgeText = draft.badgeText || '衛福部實證正確資訊';
+  const badgeText = draft.badgeText || '研究展示・未經審核';
   ctx.font = '600 32px "Noto Sans TC", sans-serif';
   const badgeW = ctx.measureText(badgeText).width + 92;
   const badgeX = cardX + 40;
@@ -157,7 +157,7 @@ export async function renderShareCardPng(draft: ShareCardDraft): Promise<Blob> {
 
   ctx.font = '600 32px "Noto Sans TC", sans-serif';
   ctx.fillStyle = '#404943';
-  ctx.fillText('康健查核 AI 實證圖卡', contentX, footerY + 62);
+  ctx.fillText('康健查核・示範圖卡', contentX, footerY + 62);
 
   ctx.fillStyle = '#115237';
   const dateWidth = ctx.measureText(draft.dateText).width;

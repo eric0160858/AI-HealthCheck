@@ -24,7 +24,7 @@ import { speakTraditionalChinese, stopSpeaking } from './utils/speech';
 
 const DEFAULT_DRAFT: ShareCardDraft = {
   theme: 'beige',
-  badgeText: '衛福部實證正確資訊',
+  badgeText: '研究展示・未經審核',
   title: '早安平安・正確喝水保健康',
   body: '蘋果無論早晚吃營養都一樣！每天記得少量多次喝足溫開水，照顧自己也提醒親友別信偏方。',
   dateText: formatTodayDot(),

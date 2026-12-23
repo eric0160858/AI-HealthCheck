@@ -137,6 +137,7 @@ export function PasteCheckScreen({
       return;
     }
 
+    if (!window.confirm('瀏覽器可能把錄音送到語音服務商。請勿說出個資。要開始辨識嗎？')) return;
     const recognition = new SpeechRec();
     recognition.lang = 'zh-TW';
     recognition.continuous = false;
@@ -415,10 +416,10 @@ export function PasteCheckScreen({
         <section ref={resultSectionRef} className="lg:col-span-6 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-[22px] leading-[30px] font-bold text-light-on-surface">
-              AI 查核結果
+              {result.id === 'default-apple' ? '範例結果' : 'AI 回覆・待核實'}
             </h2>
             <span className="text-[13px] font-medium text-light-on-surface-variant">
-              {loading ? '查核中' : '已完成比對'}
+              {loading ? '查核中' : result.id === 'default-apple' ? '非即時查核' : '請核對原文'}
             </span>
           </div>
 
@@ -512,8 +513,8 @@ export function PasteCheckScreen({
                     body: result.politeScript || result.summary,
                     badgeText:
                       result.verdict === 'true'
-                        ? '衛福部實證正確資訊'
-                        : '康健查核實證提醒',
+                        ? '研究展示・未經審核'
+                        : '研究展示・請核對來源',
                     dateText: formatTodayDot(),
                   })
                 }

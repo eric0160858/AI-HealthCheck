@@ -58,7 +58,7 @@ export function ShareCardScreen({ draft, onChangeDraft }: ShareCardScreenProps) 
   };
 
   const handleShareLine = async () => {
-    const shareText = `${draft.title}\n\n${draft.body}\n\n（來源：康健查核實證圖卡 ${draft.dateText}）`;
+    const shareText = `${draft.title}\n\n${draft.body}\n\n（來源：康健查核示範圖卡 ${draft.dateText}）`;
     setExporting(true);
     try {
       if (navigator.share) {
@@ -168,7 +168,7 @@ export function ShareCardScreen({ draft, onChangeDraft }: ShareCardScreenProps) 
               </p>
               <div className="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2 text-[13px] font-semibold">
                 <span className="text-light-on-surface-variant">
-                  康健查核 AI 實證圖卡
+                  康健查核・示範圖卡
                 </span>
                 <span className="text-light-primary tabular-nums">
                   {draft.dateText}
