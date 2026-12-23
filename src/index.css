@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-light-primary: #115237;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #2e6b4e;
+  --color-light-on-primary-container: #ffffff;
+  --color-light-secondary: #44664f;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #c5eccf;
+  --color-light-on-secondary-container: #153723;
+  --color-light-tertiary: #693e12;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #845527;
+  --color-light-on-tertiary-container: #ffffff;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #410002;
+  --color-light-warning: #944b00;
+  --color-light-on-warning: #ffffff;
+  --color-light-warning-container: #ffdcc5;
+  --color-light-on-warning-container: #301400;
+  --color-light-success: #006d43;
+  --color-light-on-success: #ffffff;
+  --color-light-success-container: #92f7bc;
+  --color-light-on-success-container: #002111;
+  --color-light-background: #fff8f0;
+  --color-light-on-background: #1f1b12;
+  --color-light-surface: #fff8f0;
+  --color-light-surface-dim: #e1d9cb;
+  --color-light-surface-bright: #fff8f0;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #fbf3e4;
+  --color-light-surface-container: #f6edde;
+  --color-light-surface-container-high: #f0e7d9;
+  --color-light-surface-container-highest: #eae1d3;
+  --color-light-on-surface: #1f1b12;
+  --color-light-surface-variant: #dce5dc;
+  --color-light-on-surface-variant: #404943;
+  --color-light-outline: #707972;
+  --color-light-outline-variant: #bfc9c1;
+  --color-light-inverse-surface: #343026;
+  --color-light-inverse-on-surface: #f8f0e1;
+  --color-light-inverse-primary: #95d4b1;
+
+  --font-display: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --font-headline: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-title: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-label: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 14px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 20px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 20px;
+}
+
+@layer base {
+  html {
+    background-color: #fff8f0;
+    color: #1f1b12;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #fff8f0;
+    color: #1f1b12;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-enter-delay-1 {
+  animation-delay: 50ms;
+}
+
+.animate-enter-delay-2 {
+  animation-delay: 100ms;
+}
+
+.animate-enter-delay-3 {
+  animation-delay: 150ms;
+}
+
+.animate-enter-delay-4 {
+  animation-delay: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
