@@ -10,7 +10,7 @@
     "dev": "node --import tsx server.ts",
     "build": "vite build",
     "start": "NODE_ENV=production node --import tsx server.ts",
-    "preview": "vite preview --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1 --base /AI-HealthCheck/",
     "lint": "tsc --noEmit",
     "test:pages": "node --test tests/pages.test.mjs"
   },

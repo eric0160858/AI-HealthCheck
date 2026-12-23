@@ -1,0 +1,76 @@
+name: Deploy Static Site to GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: '是否部署靜態 dist 至 GitHub Pages（預設 false 僅執行測試與建置，勾選 true 才部署）'
+        type: boolean
+        required: false
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and Build Static Site
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org/
+
+      - name: Type-check (lint)
+        run: npm run lint
+
+      - name: Verify local server security guardrails
+        run: node --test tests/local.test.mjs
+
+      - name: Build static site for GitHub Pages
+        env:
+          PAGES_BUILD: '1'
+        run: npm run build
+
+      - name: Verify static Pages output
+        run: npm run test:pages
+
+      - name: Upload static dist artifact
+        if: inputs.deploy == true
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.deploy == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
